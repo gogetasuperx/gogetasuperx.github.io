@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GogetaSuperx — Builder & Gaming Creator</title>
+<meta name="description" content="I build AI-assisted tools and run a daily gaming channel. Don't take my word for it — everything here is live.">
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --line:#21262d;
+    --text:#e6edf3; --muted:#8b949e;
+    --blue:#66c0f4; --green:#a4d007; --orange:#f0883e;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+  .mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+
+  nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+  nav .logo{font-weight:800;letter-spacing:2px;font-size:14px}
+  nav .logo span{color:var(--green)}
+  nav .links a{margin-left:18px;font-size:14px;color:var(--muted)}
+  nav .links a:hover{color:var(--text)}
+
+  header{padding:72px 0 40px}
+  .live{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--green);
+        border:1px solid var(--line);border-radius:99px;padding:4px 14px;margin-bottom:20px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 1.6s infinite}
+  @keyframes pulse{50%{opacity:.3}}
+  h1{font-size:clamp(30px,5vw,48px);line-height:1.15;font-weight:800}
+  h1 em{font-style:normal;color:var(--blue)}
+  .sub{color:var(--muted);font-size:18px;margin-top:16px;max-width:640px}
+
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:36px 0}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+  .stat b{display:block;font-size:24px;color:var(--green)}
+  .stat span{font-size:13px;color:var(--muted)}
+
+  section{padding:44px 0;border-top:1px solid var(--line)}
+  h2{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:24px}
+  h3{font-size:22px;margin-bottom:8px}
+  .tag{display:inline-block;font-size:11px;letter-spacing:1px;border-radius:4px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+  .tag.flag{background:rgba(164,208,7,.15);color:var(--green);border:1px solid rgba(164,208,7,.4)}
+  .tag.ai{background:rgba(102,192,244,.12);color:var(--blue);border:1px solid rgba(102,192,244,.35)}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:26px;margin-bottom:16px}
+  .card p{color:var(--muted);margin:8px 0}
+  .card ul{margin:12px 0 16px 20px;color:var(--text)}
+  .card li{margin:4px 0;font-size:15px}
+  .card li::marker{color:var(--green)}
+  .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .btn{display:inline-block;padding:9px 18px;border-radius:8px;font-size:14px;font-weight:600;border:1px solid var(--line)}
+  .btn.primary{background:var(--green);color:#0d1117;border-color:var(--green)}
+  .btn.primary:hover{filter:brightness(1.1);text-decoration:none}
+  .btn.ghost{color:var(--text)}
+  .btn.ghost:hover{border-color:var(--blue);text-decoration:none}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:720px){.grid2{grid-template-columns:1fr}}
+  .workshop{color:var(--muted);font-size:15px;margin-top:4px}
+
+  .loop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:14px}
+  .step b{color:var(--blue)}
+  .arrow{color:var(--green);font-weight:700}
+
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  td{padding:10px 8px;border-bottom:1px solid var(--line)}
+  td:last-child{text-align:right;color:var(--green);font-weight:700;white-space:nowrap}
+
+  .proof{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:720px){.proof{grid-template-columns:1fr}}
+  .proof div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;font-size:15px}
+  .proof b{color:var(--blue);display:block;margin-bottom:4px}
+  .proof span{color:var(--muted);font-size:14px}
+
+  footer{padding:44px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+  footer .btns{margin-bottom:20px}
+
+  @media print{
+    body{background:#fff;color:#111}
+    nav .links,.btns,.live{display:none}
+    .card,.stat,.step,.proof div{border-color:#ccc;background:#fff}
+    .stat b,td:last-child,.arrow{color:#3a7d00}
+    h1 em,a,.proof b{color:#0b6bb3}
+    .sub,.card p,.proof span,.workshop{color:#444}
+    section{padding:20px 0}
+    header{padding:24px 0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav>
+    <div class="logo">GOGETA<span>SUPERX</span></div>
+    <div class="links">
+      <a href="#tools">Tools</a><a href="#youtube">YouTube</a><a href="#loop">The Loop</a><a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <header>
+    <div class="live"><span class="dot"></span> All projects below are live and updated daily</div>
+    <h1>Skip the CV.<br><em>Here's the working software.</em></h1>
+    <p class="sub">I'm GogetaSuperx — I build AI-assisted tools and run a daily gaming channel.
+    Instead of listing skills on paper, I ship them in public: a Steam game tracker, Chrome
+    extensions, and a content pipeline that has run every single day for years.</p>
+
+    <div class="stats">
+      <div class="stat"><b>3+</b><span>public tools · more in the private workshop</span></div>
+      <div class="stat"><b>1,942</b><span>Steam curator reviews published</span></div>
+      <div class="stat"><b>1.2M+</b><span>views on my top video</span></div>
+      <div class="stat"><b>644</b><span>GitHub contributions in the last year</span></div>
+      <div class="stat"><b>15+ yrs</b><span>creating on YouTube</span></div>
+      <div class="stat"><b>Daily</b><span>uploads & site updates — not a typo</span></div>
+    </div>
+  </header>
+
+  <section id="tools">
+    <h2>What I've built</h2>
+
+    <div class="card">
+      <h3>Steam Games Tracker <span class="tag flag">FLAGSHIP</span><span class="tag ai">BUILT WITH AI</span></h3>
+      <p>A daily-updated archive of every new free game, demo, early access and request-access
+      release on Steam — the site I wished existed, so I built it.</p>
+      <ul>
+        <li>Updated <b>every day</b> — new demos, free-to-keep promos, free weekends, playtests</li>
+        <li>Each entry: release date, price, status, recommendation verdict, and a dedicated game page</li>
+        <li>Every game links to Steam <b>and to my own gameplay video</b> — see it before you install it</li>
+        <li>Public <b>RSS feed</b> — plug it into any reader, or into my own extension below</li>
+        <li>1,900+ games covered, mirrored on my Steam Curator page (1,140 followers)</li>
+      </ul>
+      <div class="btns">
+        <a class="btn primary" href="https://gogetasuperx.github.io/Steam-Games-GogetaSuperx/">Open the live tool →</a>
+        <a class="btn ghost" href="https://gogetasuperx.github.io/Steam-Games-GogetaSuperx/rss.xml">RSS feed</a>
+        <a class="btn ghost" href="https://github.com/gogetasuperx/Steam-Games-GogetaSuperx">Source</a>
+        <a class="btn ghost" href="https://store.steampowered.com/curator/44917508/">Steam Curator</a>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>RSSuperx <span class="tag ai">AI-ASSISTED</span></h3>
+        <p>A dark, signal-clean RSS inbox that lives in the Chrome toolbar. Built to follow my own tracker's feed — then released for everyone.</p>
+        <ul>
+          <li>Live unread badge with a runtime-generated icon</li>
+          <li>Click-to-clear inbox + permanent "seen" memory</li>
+          <li>ETag / Last-Modified caching — near-zero bandwidth</li>
+          <li>4 themes, undo, feed health, JSON backups</li>
+          <li>No accounts, no servers, no analytics — 100% local</li>
+        </ul>
+        <div class="btns"><a class="btn ghost" href="https://github.com/gogetasuperx/RSSuperx">Source & install →</a></div>
+      </div>
+
+      <div class="card">
+        <h3>Steam-Superx <span class="tag ai">AI-ASSISTED</span></h3>
+        <p>A privacy-friendly Chrome extension that de-clutters the Steam store — dozens of independent toggles, zero data collection.</p>
+        <ul>
+          <li>Compacts the 104px header to 52px / 44px</li>
+          <li>Hides queues, broadcasts, carousels & clutter</li>
+          <li>Injects CSS before first paint; survives Steam's React re-renders</li>
+          <li>Fail-safe selectors, settings sync, MIT licensed</li>
+        </ul>
+        <div class="btns"><a class="btn ghost" href="https://github.com/gogetasuperx/Steam-Superx">Source & install →</a></div>
+      </div>
+    </div>
+    <p class="workshop">These are the public ones — a private workbench of local tools and automations keeps the daily pipeline running.</p>
+  </section>
+
+  <section id="youtube">
+    <h2>The channel — @GogetaSuperx</h2>
+    <div class="card">
+      <p><b style="color:var(--text)">Multiple videos every day, for 15+ years.</b> First-look gameplays of
+      unreleased demos, three daily Steam release round-ups (Free Games & Demos / Pay To Play /
+      Early Request Access), plus guides that rank in search — and an annual "YouTube Rewind"
+      compiling the year's best free games.</p>
+      <table>
+        <tr><td>Tomb of the Mask — Android gameplay</td><td>1.2M views</td></tr>
+        <tr><td>Lost Lands 3: The Golden Curse — full gameplay</td><td>111K views</td></tr>
+        <tr><td>Family Feud — gameplay</td><td>107K views</td></tr>
+        <tr><td>Hollow Knight Silksong — all 234 enemy locations</td><td>65K views</td></tr>
+      </table>
+      <div class="btns">
+        <a class="btn primary" href="https://www.youtube.com/@GogetaSuperx">Visit the channel →</a>
+        <a class="btn ghost" href="https://www.youtube.com/@GogetaSuperx/videos">Latest uploads</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="loop">
+    <h2>Why this beats a CV — one person, one pipeline</h2>
+    <div class="loop">
+      <div class="step"><b>1.</b> Find new Steam demo</div><span class="arrow">→</span>
+      <div class="step"><b>2.</b> Play & record it</div><span class="arrow">→</span>
+      <div class="step"><b>3.</b> Publish on YouTube</div><span class="arrow">→</span>
+      <div class="step"><b>4.</b> Review on Steam Curator</div><span class="arrow">→</span>
+      <div class="step"><b>5.</b> Archive on my tracker site</div><span class="arrow">→</span>
+      <div class="step"><b>6.</b> Notify via RSS + my extension</div>
+    </div>
+    <p style="color:var(--muted);margin-top:16px">Content, curation, web dev, browser extensions and
+    distribution — designed, built and operated solo, every day. Every step is public and clickable.</p>
+
+    <div class="proof" style="margin-top:24px">
+      <div><b>Shipping, not studying</b><span>Public tools, live site, RSS API, daily releases — judge the artifacts, not the adjectives.</span></div>
+      <div><b>Consistency</b><span>644 contributions last year; 100+ commits in December alone; daily uploads for 15+ years.</span></div>
+      <div><b>Real engineering</b><span>Manifest V3, content scripts, MutationObserver, conditional HTTP caching, privacy-first local storage.</span></div>
+      <div><b>AI as a force multiplier</b><span>Built with AI as co-developer: I direct, review, test and ship. The output is what matters — and it works.</span></div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="btns">
+      <a class="btn primary" href="https://github.com/gogetasuperx">GitHub</a>
+      <a class="btn ghost" href="https://www.youtube.com/@GogetaSuperx">YouTube</a>
+      <a class="btn ghost" href="https://store.steampowered.com/curator/44917508/">Steam Curator</a>
+      <!-- Add your email: <a class="btn ghost" href="mailto:you@example.com">Email</a> -->
+    </div>
+    <p class="mono">This page is my CV. It updates itself — because the work never stopped.<br>
+    © <span id="y"></span> GogetaSuperx · Not affiliated with Valve.</p>
+  </footer>
+
+</div>
+<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+</body>
+</html>

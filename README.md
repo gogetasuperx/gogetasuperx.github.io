@@ -19,7 +19,7 @@ focused on games — and the gaming channel they feed.
 
 ## The channel
 
-📺 [youtube.com/@GogetaSuperx](https://www.youtube.com/@GogetaSuperx) — 13+ years, multiple
+📺 [youtube.com/@GogetaSuperx](https://www.youtube.com/@GogetaSuperx) — 15+ years, multiple
 uploads daily: first-look demo gameplays, daily Steam release round-ups, guides.
 Top video: 1.2M+ views. Steam Curator: 1,942 reviews.
 
